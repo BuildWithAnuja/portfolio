@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anuja Lakde | BI Developer</title>
 
-  <style>
+<style>
     /* GLOBAL */
     body {
       margin: 0;
@@ -17,18 +17,18 @@
     a { text-decoration: none; color: inherit; }
 
     /* NAVBAR */
-   nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 50px;
-  background: #333827;
-  border-bottom: 1px solid #e6e6e6;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  color: #fff; /* <-- NEW LINE */
-}
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 50px;
+      background: #333827;
+      border-bottom: 1px solid #e6e6e6;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      color: #fff;
+    }
 
     .logo {
       font-size: 26px;
@@ -51,53 +51,42 @@
 
     /* HERO SECTION */
     .hero {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 70px 80px;
-  flex-wrap: wrap;
-  background: url('Presentation%201.jpg') no-repeat center center / cover;
-  color: #fff; /* ensures text stays readable */
-}
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 50px;
+      flex-wrap: wrap;
+      background: #2c3527 url('https://images.pexels.com/photos/38906370/pexels-photo-38906370.jpeg') center/cover no-repeat;
+      object-fit: contain;
+      text-align: center;
+      color: #fff;
+    }
 
-.hero {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 60px;
-  padding: 80px 50px;
-  background: url('Div%201%20background.webp') center/cover no-repeat;
-  text-align: center;
-}
+    .hero-text {
+      max-width: 500px;
+    }
 
-/* LEFT & RIGHT TEXT BOXES */
-.hero-left, .hero-right {
-  max-width: 350px;
-  font-size: 18px;
-  color: #fff;
-}
+    .hero-img img {
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #fff;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+      background: #fff;
+    }
 
-/* PHOTO IN CENTER */
-.hero-photo img {
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;          /* makes it round */
-  object-fit: cover;           /* ensures proper cropping */
-  border: 6px solid #fff;      /* white ring */
-  box-shadow: 0 4px 25px rgba(0,0,0,0.4);
-  background: #fff;
-}
-
-/* BUTTON */
-.btn-primary {
-  background: #902923;
-  color: #fff;
-  padding: 14px 30px;
-  font-size: 18px;
-  border-radius: 8px;
-  display: inline-block;
-  font-weight: bold;
-}
+    .btn-primary {
+      background: #902923;
+      color: #fff;
+      padding: 14px 30px;
+      font-size: 18px;
+      border-radius: 8px;
+      display: inline-block;
+      font-weight: bold;
+      margin-top: 12px;
+    }
 
     /* SECTION BASE */
     .section {
@@ -117,7 +106,7 @@
     }
 
     /* SECTION BACKGROUND SHADES */
-    #about      { background: #f9f9f9; } /* light */
+    #about      { background: #f9f9f9; }
     #skills     { background: #f4f4f4; }
     #work       { background: #efefef; }
     #experience { background: #e9e9e9; }
@@ -133,38 +122,166 @@
       border-radius: 5px;
     }
 
-    /* WORK / PROJECTS SECTION */
+    /* WORK / PROJECTS SECTION (3 BOXES IN A ROW) */
     .projects {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
+    /* COMPACT CARD BY DEFAULT (NO POPUP ON SCROLL/HOVER) */
     .proj-card {
+      position: relative;
       background: #fff;
       border: 1px solid #ccc;
-      padding: 20px;
-      width: 30%;
-      min-width: 260px;
+      padding: 18px;
+      width: 100%;
       border-radius: 10px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .proj-card:not(.expanded):hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
     .proj-card h3 {
       margin: 0 0 10px;
-      font-size: 20px;
+      font-size: 19px;
+      padding-right: 32px;
     }
 
     .proj-card p {
-      opacity: 0.8;
-      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0.85;
+      margin: 12px 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .proj-card a {
       font-weight: bold;
       color: #000;
       border-bottom: 2px solid #000;
+      display: inline-block;
+      margin-top: 4px;
     }
+
+    /* CORNER CLOSE (✕) BUTTON */
+    .close-btn {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: #222;
+      color: #fff;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .close-btn:hover {
+      background: #902923;
+    }
+
+    /* DARK BACKDROP WHEN POPUP IS OPEN */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      z-index: 90;
+    }
+
+    .modal-backdrop.active {
+      display: block;
+    }
+
+    /* EXPANDED 850PX POPUP ON CLICK */
+    .proj-card.expanded {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 850px;
+      max-width: 92vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      z-index: 100;
+      cursor: default;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .proj-card.expanded .close-btn {
+      display: flex;
+    }
+
+    .proj-card.expanded h3 {
+      font-size: 24px;
+    }
+
+    .proj-card.expanded p {
+      -webkit-line-clamp: unset;
+      font-size: 17px;
+    }
+
+    /* SLIDER CONTAINER */
+    .slider-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #e0e0e0;
+      background: #f8f8f8;
+    }
+
+    .slider-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .slider-container img.active {
+      display: block;
+    }
+
+    /* SMALL ARROWS */
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-size: 14px;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .slider-btn:hover {
+      background: rgba(0, 0, 0, 0.85);
+    }
+
+    .prev-btn { left: 8px; }
+    .next-btn { right: 8px; }
 
     /* EXPERIENCE */
     .exp-card {
@@ -203,28 +320,89 @@
     }
 
     /* RESPONSIVE */
-    @media (max-width: 900px) {
+    @media (max-width: 950px) {
       .hero {
         flex-direction: column-reverse;
         text-align: center;
       }
-      .hero-img img {
-        width: 260px;
-      }
       .section {
-        padding: 50px;
+        padding: 50px 24px;
       }
       .projects {
-        flex-direction: column;
-      }
-      .proj-card {
-        width: 100%;
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
+<script>
+  let hoverTimer;
+  let activeHoverCard = null;
+
+  document.addEventListener('mouseover', function(e) {
+    const card = e.target.closest('.proj-card');
+    if (!card || card === activeHoverCard || card.classList.contains('expanded')) return;
+
+    activeHoverCard = card;
+    clearTimeout(hoverTimer);
+    hoverTimer = setTimeout(() => {
+      openCard(card);
+    }, 350);
+  });
+
+  document.addEventListener('mouseout', function(e) {
+    const card = e.target.closest('.proj-card');
+    if (!card) return;
+    // Cancel timer only if pointer actually left the card entirely
+    if (!card.contains(e.relatedTarget)) {
+      clearTimeout(hoverTimer);
+      activeHoverCard = null;
+    }
+  });
+
+  function openCard(card) {
+    if (card.classList.contains('expanded')) return;
+    closeAllCards();
+    card.classList.add('expanded');
+    document.getElementById('modalBackdrop').classList.add('active');
+  }
+
+  function closeCard(event, button) {
+    event.stopPropagation();
+    clearTimeout(hoverTimer);
+    activeHoverCard = null;
+    button.closest('.proj-card').classList.remove('expanded');
+    document.getElementById('modalBackdrop').classList.remove('active');
+  }
+
+  function closeAllCards() {
+    clearTimeout(hoverTimer);
+    activeHoverCard = null;
+    document.querySelectorAll('.proj-card.expanded').forEach(card => {
+      card.classList.remove('expanded');
+    });
+    document.getElementById('modalBackdrop').classList.remove('active');
+  }
+
+  function changeSlide(event, button, direction) {
+    event.stopPropagation();
+    const container = button.parentElement;
+    const slides = container.querySelectorAll('img');
+    let currentIndex = Array.from(slides).findIndex(img => img.classList.contains('active'));
+    
+    slides[currentIndex].classList.remove('active');
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeAllCards();
+  });
+
+</script>
+
 
 <body>
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeAllCards()"></div>
   <!-- NAVBAR -->
   <nav>
     <div class="logo">Anuja Lakde</div>
@@ -281,29 +459,69 @@
     </div>
   </section>
 
-  <!-- WORK / PROJECTS -->
+   <!-- WORK / PROJECTS -->
   <section id="work" class="section">
-    <h2>My Work</h2>
-    <p>Some of the dashboards and analytics solutions I have built.</p>
-
+    <h2>Featured Projects</h2>
     <div class="projects">
-      <div class="proj-card">
-        <h3>Sales Performance Dashboard</h3>
-        <p>Power BI dashboard to track revenue, region-wise performance and key KPIs.</p>
-        <a href="#">View Dashboard</a>
+
+      <!-- CARD 1 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Amazon Product Reviews Analysis</h3>
+        <div class="slider-container">
+          <img src="img/AP-1.png" class="active" alt="Dashboard Overview" />
+          <img src="img/AP-2.png" alt="Product Analysis" />
+          <img src="img/AP-3.png" alt="Reviewer Details" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+        </div>
+        <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
+        <p>
+          This end-to-end project extracts raw JSON data (171K+ Amazon reviews) using 
+          Python (Pandas, NLTK, Scikit-learn) for full ETL, cleaning, NLP sentiment 
+          analysis, LDA topic modeling, and visual charts (Matplotlib, Seaborn, WordCloud). 
+          The cleaned dataset powers an interactive Power BI dashboard (Power Query, DAX) 
+          tracking KPIs and trends.
+        </p>
       </div>
 
-      <div class="proj-card">
-        <h3>Customer Retention Analytics</h3>
-        <p>SQL + Power BI model to identify churn risk and retention patterns.</p>
-        <a href="#">View Project</a>
+      <!-- CARD 2 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Sales & Revenue Executive Dashboard</h3>
+        <div class="slider-container">
+          <img src="img/SR-1.png" class="active" alt="Executive Summary" />
+          <img src="img/SR-2.png" alt="Regional Performance" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+        </div>
+        <p>
+          Built an automated SQL and Power BI reporting solution analyzing multi-year 
+          retail sales, profit margins, and regional performance. Implemented star-schema 
+          data modeling and custom DAX time-intelligence measures (YoY, MoM growth) to 
+          replace manual Excel reporting.
+        </p>
+        <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
       </div>
 
-      <div class="proj-card">
-        <h3>HR Analytics Report</h3>
-        <p>Visualization solution analyzing hiring metrics and employee lifecycle.</p>
-        <a href="#">View Report</a>
+      <!-- CARD 3 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Customer Churn Prediction & BI Report</h3>
+        <div class="slider-container">
+          <img src="img/CC-1.png" class="active" alt="Churn Overview" />
+          <img src="img/CC-2.png" alt="Segment Breakdown" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+        </div>
+        <p>
+          Combined Python classification models with Power BI visual storytelling to 
+          identify high-risk customer segments. Highlighted key churn drivers, contract 
+          tenure patterns, and actionable retention KPIs for stakeholder decision-making.
+        </p>
+        <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
       </div>
+
     </div>
   </section>
 
