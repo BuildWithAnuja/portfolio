@@ -1,12 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Anuja Lakde | BI Developer</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
 
-<style>
+  <style>
     /* GLOBAL */
+    * {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #0f172a;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
     body {
       margin: 0;
       font-family: Calibri, sans-serif;
@@ -14,7 +38,10 @@
       color: #000;
     }
 
-    a { text-decoration: none; color: inherit; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
     /* NAVBAR */
     nav {
@@ -52,30 +79,22 @@
     /* HERO SECTION */
     .hero {
       display: flex;
-      justify-content: center;
+      justify-content: flex-end;
       align-items: center;
-      gap: 60px;
-      padding: 80px 50px;
+      gap: 120px;
+      padding: 90px 50px;
       flex-wrap: wrap;
-      background: #2c3527 url('https://images.pexels.com/photos/38906370/pexels-photo-38906370.jpeg') center/cover no-repeat;
-      object-fit: contain;
-      text-align: center;
-      color: #fff;
+      background: url('heroimage.jpeg') top center / cover no-repeat;
+      text-align: left;
+      color: #170505;
+      font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
 
     .hero-text {
       max-width: 500px;
     }
 
-    .hero-img img {
-      width: 260px;
-      height: 260px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 6px solid #fff;
-      box-shadow: 0 4px 25px rgba(0,0,0,0.4);
-      background: #fff;
-    }
 
     .btn-primary {
       background: #902923;
@@ -106,11 +125,25 @@
     }
 
     /* SECTION BACKGROUND SHADES */
-    #about      { background: #f9f9f9; }
-    #skills     { background: #f4f4f4; }
-    #work       { background: #efefef; }
-    #experience { background: #e9e9e9; }
-    #contact    { background: #f9f9f9; }
+    #about {
+      background: #eff4f7;
+    }
+
+    #skills {
+      background: #f8f3eb;
+    }
+
+    #work {
+      background: #efefef;
+    }
+
+    #experience {
+      background: #e9e9e9;
+    }
+
+    #contact {
+      background: #f9f9f9;
+    }
 
     /* SKILLS */
     .skills span {
@@ -238,17 +271,157 @@
       font-size: 17px;
     }
 
-    /* SLIDER CONTAINER */
-    .slider-container {
-      position: relative;
+    .about-section {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      margin-bottom: 12px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #e0e0e0;
-      background: #f8f8f8;
+      box-sizing: border-box;
+      padding: 4.5rem 8%;
+      background: #ffffff;
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      color: #1e293b;
     }
+
+    .about-container {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .about-eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #2563eb;
+      text-transform: uppercase;
+    }
+
+    .about-headline {
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin: 0.5rem 0 1.25rem;
+      color: #0f172a;
+    }
+
+    .about-lead {
+      font-size: 1.15rem;
+      color: #334155;
+    }
+
+    .about-quote {
+      margin: 1.75rem 0;
+      padding: 1.1rem 1.5rem;
+      border-left: 4px solid #2563eb;
+      background: #f8fafc;
+      font-style: italic;
+      color: #334155;
+    }
+
+    .about-quote cite {
+      display: block;
+      margin-top: 0.4rem;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0f172a;
+    }
+
+    .about-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      list-style: none;
+      padding: 0;
+      margin: 1.75rem 0 0;
+    }
+
+    .about-highlights li {
+      background: #eff6ff;
+      color: #1e40af;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    /* for skills section */
+    .skills-section {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 4rem 6%;
+      background: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    .skills-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2.25rem;
+    }
+
+    .skills-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .skill-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid #e73c0d;
+      border-radius: 12px;
+      padding: 1.4rem 1.25rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    .skill-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 1rem;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .skill-tags span {
+      background: #f4f3d8;
+      color: #d5190b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+    }
+
+    /* Responsive fallback for tablets & phones */
+    @media (max-width: 1024px) {
+      .skills-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .skills-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .click-hint {
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #475569;
+      margin: -0.75rem 0 2rem;
+    }
+
 
     .slider-container img {
       width: 100%;
@@ -280,8 +453,13 @@
       background: rgba(0, 0, 0, 0.85);
     }
 
-    .prev-btn { left: 8px; }
-    .next-btn { right: 8px; }
+    .prev-btn {
+      left: 8px;
+    }
+
+    .next-btn {
+      right: 8px;
+    }
 
     /* EXPERIENCE */
     .exp-card {
@@ -325,80 +503,17 @@
         flex-direction: column-reverse;
         text-align: center;
       }
+
       .section {
         padding: 50px 24px;
       }
+
       .projects {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
-<script>
-  let hoverTimer;
-  let activeHoverCard = null;
-
-  document.addEventListener('mouseover', function(e) {
-    const card = e.target.closest('.proj-card');
-    if (!card || card === activeHoverCard || card.classList.contains('expanded')) return;
-
-    activeHoverCard = card;
-    clearTimeout(hoverTimer);
-    hoverTimer = setTimeout(() => {
-      openCard(card);
-    }, 350);
-  });
-
-  document.addEventListener('mouseout', function(e) {
-    const card = e.target.closest('.proj-card');
-    if (!card) return;
-    // Cancel timer only if pointer actually left the card entirely
-    if (!card.contains(e.relatedTarget)) {
-      clearTimeout(hoverTimer);
-      activeHoverCard = null;
-    }
-  });
-
-  function openCard(card) {
-    if (card.classList.contains('expanded')) return;
-    closeAllCards();
-    card.classList.add('expanded');
-    document.getElementById('modalBackdrop').classList.add('active');
-  }
-
-  function closeCard(event, button) {
-    event.stopPropagation();
-    clearTimeout(hoverTimer);
-    activeHoverCard = null;
-    button.closest('.proj-card').classList.remove('expanded');
-    document.getElementById('modalBackdrop').classList.remove('active');
-  }
-
-  function closeAllCards() {
-    clearTimeout(hoverTimer);
-    activeHoverCard = null;
-    document.querySelectorAll('.proj-card.expanded').forEach(card => {
-      card.classList.remove('expanded');
-    });
-    document.getElementById('modalBackdrop').classList.remove('active');
-  }
-
-  function changeSlide(event, button, direction) {
-    event.stopPropagation();
-    const container = button.parentElement;
-    const slides = container.querySelectorAll('img');
-    let currentIndex = Array.from(slides).findIndex(img => img.classList.contains('active'));
-    
-    slides[currentIndex].classList.remove('active');
-    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
-    slides[nextIndex].classList.add('active');
-  }
-
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeAllCards();
-  });
-
-</script>
 
 
 <body>
@@ -411,6 +526,7 @@
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
+      <a href="#experience">Certificates</a>
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="nav-btn">Contact</a>
@@ -429,39 +545,54 @@
     </div>
 
     <div class="hero-img">
-      <img src="1699391705311%20(1).jpg" alt="Anuja Lakde Photo" />
+      <img src="1699391705311%20(1).jpg" alt="" />
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section id="about" class="section">
-    <h2>About Me</h2>
-    <p>
-      I am a results-driven BI Developer with 3+ years of experience in dashboards,
-      reporting, data modelling and visual storytelling. Currently pursuing my MSc
-      Data Science at the University of Chester, United Kingdom.
+  <section id="about" class="about-section">
+  <div class="about-container">
+    <span class="about-eyebrow">ABOUT ME • LIVERPOOL, UK</span>
+    
+    <h1 class="about-headline">
+      Turning messy data into clear, commercial stories.
+    </h1>
+
+    <p class="about-lead">
+      Hi, I’m <strong>Anuja Manoj Lakde</strong>—a <strong>Business Intelligence &amp; Data Analyst</strong> with 3+ years of experience building interactive dashboards, scalable data models, and automated analytics solutions.
     </p>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="section">
-    <h2>Technical Skills</h2>
-    <div class="skills">
-      <span>Power BI</span>
-      <span>SQL</span>
-      <span>Power Query</span>
-      <span>Data Models</span>
-      <span>Excel</span>
-      <span>Python</span>
-      <span>Dashboards</span>
-      <span>Data Visualization</span>
-      <span>Cloud Solutions</span>
-    </div>
-  </section>
+    <blockquote class="about-quote">
+      “Without mathematics, there’s nothing you can do. Everything around you is mathematics. Everything around you is numbers.”
+      <cite>— Shakuntala Devi</cite>
+    </blockquote>
 
-   <!-- WORK / PROJECTS -->
+    <p class="about-body">
+      Growing up in India inspired by pioneers like <strong>Shakuntala Devi</strong>—who showed the world that numbers aren’t intimidating, they’re a superpower—I’ve built my career around making complex data intuitive and actionable. From leading BI teams for international clients in Mumbai to earning my <strong>MSc in Data Science (Merit)</strong> in the UK and working inside fast-paced British retail operations, I bridge the gap between technical engineering and everyday commercial decisions.
+    </p>
+
+    <p class="about-body">
+      Across my BI career, I have delivered <strong>55+ end-to-end Power BI solutions</strong> spanning <strong>Finance, HR, Sales, Marketing, and Operations</strong>—building executive scorecards, cash-flow monitors, and operational trackers across 15+ industries including retail, manufacturing, education, healthcare, and logistics.
+    </p>
+
+    <p class="about-body">
+      Whether I’m architecting star-schema models in <strong>SQL</strong> and <strong>ERP</strong> datasets, writing advanced <strong>DAX</strong> measures in <strong>Power BI</strong> to uncover customer churn, tracking digital performance with <strong>GA4</strong>, or applying <strong>Python, Machine Learning, and Deep Learning</strong> to analyse 165,000+ product reviews, my goal is simple: help teams trust their numbers and act with confidence.
+    </p>
+
+    <ul class="about-highlights">
+      <li><strong>3+ Years</strong> Commercial BI &amp; Team Leadership</li>
+      <li><strong>55+ Dashboards</strong> Across 15+ Industries</li>
+      <li><strong>MSc Data Science</strong> (Merit, UK)</li>
+      <li><strong>Core Stack:</strong> Power BI • SQL • Python • DAX • ETL • GA4</li>
+    </ul>
+  </div>
+</section>
+
+
+  <!-- WORK / PROJECTS -->
   <section id="work" class="section">
     <h2>Featured Projects</h2>
+    <p class="click-hint">💡 Click any project card or dashboard image to expand and explore all views.</p>
     <div class="projects">
 
       <!-- CARD 1 -->
@@ -477,10 +608,10 @@
         </div>
         <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
         <p>
-          This end-to-end project extracts raw JSON data (171K+ Amazon reviews) using 
-          Python (Pandas, NLTK, Scikit-learn) for full ETL, cleaning, NLP sentiment 
-          analysis, LDA topic modeling, and visual charts (Matplotlib, Seaborn, WordCloud). 
-          The cleaned dataset powers an interactive Power BI dashboard (Power Query, DAX) 
+          This end-to-end project extracts raw JSON data (171K+ Amazon reviews) using
+          Python (Pandas, NLTK, Scikit-learn) for full ETL, cleaning, NLP sentiment
+          analysis, LDA topic modeling, and visual charts (Matplotlib, Seaborn, WordCloud).
+          The cleaned dataset powers an interactive Power BI dashboard (Power Query, DAX)
           tracking KPIs and trends.
         </p>
       </div>
@@ -496,9 +627,9 @@
           <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
         </div>
         <p>
-          Built an automated SQL and Power BI reporting solution analyzing multi-year 
-          retail sales, profit margins, and regional performance. Implemented star-schema 
-          data modeling and custom DAX time-intelligence measures (YoY, MoM growth) to 
+          Built an automated SQL and Power BI reporting solution analyzing multi-year
+          retail sales, profit margins, and regional performance. Implemented star-schema
+          data modeling and custom DAX time-intelligence measures (YoY, MoM growth) to
           replace manual Excel reporting.
         </p>
         <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
@@ -515,8 +646,8 @@
           <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
         </div>
         <p>
-          Combined Python classification models with Power BI visual storytelling to 
-          identify high-risk customer segments. Highlighted key churn drivers, contract 
+          Combined Python classification models with Power BI visual storytelling to
+          identify high-risk customer segments. Highlighted key churn drivers, contract
           tenure patterns, and actionable retention KPIs for stakeholder decision-making.
         </p>
         <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
@@ -555,6 +686,143 @@
     </div>
   </section>
 
+   <!-- Certificates -->
+  <section id="work" class="section">
+    <h2>Certificates</h2>
+    <p class="click-hint">💡 Click any project card or dashboard image to expand and explore all views.</p>
+    <div class="projects">
+
+      <!-- CARD 1 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Python</h3>
+        <div class="slider-container">
+          <img src="img\CertPyMs.png"  class="active" alt="Python Cert 2" />
+          <img src="img\2 pythonfordatascience_70_1621503025 2021.jpg" alt="Python Cert 1" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+       </div>
+      </div>
+
+       <!-- CARD 2 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Cloud</h3>
+        <div class="slider-container">
+          <img src="img\azurems.png" class="active" alt="Azure Cert 2" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+       </div>
+      </div>
+
+       <!-- CARD 3 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Data Science</h3>
+        <div class="slider-container">
+          <img src="img\3 machinelearning_21_1621503025 2021.jpg" class="active" alt="Python Cert 1" />
+          <img src="img\4 deeplearningwithtensorflowandkeras_45_1621503026 2021.jpg" alt="Python Cert 2" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+       </div>
+      </div>
+
+       <!-- CARD 4 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Power BI & SQL </h3>
+        <div class="slider-container">
+          <img src="img\nsepowerbi.jpg" class="active" alt="Python Cert 1" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+       </div>
+      </div>
+
+       <!-- CARD 5 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Job Simulation </h3>
+        <div class="slider-container">
+          <img src="img\BritishAirwaysCert.jpg" class="active" alt="Python Cert 1" />
+          <img src="img\ServiceDeskCert.jpg" alt="Python Cert 2" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+       </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills-section">
+    <h2 class="skills-title">Technical &amp; Analytical Skills</h2>
+
+    <div class="skills-row">
+      <!-- Card 1 -->
+      <div class="skill-card">
+        <h3>BI &amp; Visualisation</h3>
+        <div class="skill-tags">
+          <span>Power BI</span>
+          <span>DAX</span>
+          <span>Power Query</span>
+          <span>Star Schema</span>
+          <span>RLS</span>
+          <span>Tableau</span>
+          <span>Executive Scorecards</span>
+          <span>Data Storytelling</span>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="skill-card">
+        <h3>SQL, Cloud &amp; ETL</h3>
+        <div class="skill-tags">
+          <span>Advanced SQL</span>
+          <span>ETL / ELT</span>
+          <span>Cloud &amp; Azure Basics</span>
+          <span>BigQuery &amp; GCP</span>
+          <span>Microsoft Fabric</span>
+          <span>Snowflake</span>
+          <span>Databricks</span>
+          <span>Data Reconciliation</span>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="skill-card">
+        <h3>Python &amp; Data Science</h3>
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>Pandas &amp; NumPy</span>
+          <span>Machine Learning</span>
+          <span>Deep Learning</span>
+          <span>Scikit-learn</span>
+          <span>NLP</span>
+          <span>Git &amp; GitHub</span>
+          <span>Advanced Excel</span>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="skill-card">
+        <h3>Commercial &amp; Leadership</h3>
+        <div class="skill-tags">
+          <span>Team Leadership</span>
+          <span>Project Management</span>
+          <span>Stakeholder Engagement</span>
+          <span>ERP &amp; GA4</span>
+          <span>Churn &amp; CLTV</span>
+          <span>Cash Flow &amp; P&amp;L</span>
+          <span>HR &amp; Supply Chain</span>
+          <span>User Training</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <!-- CONTACT -->
   <section id="contact" class="section contact">
     <h2>Contact</h2>
@@ -567,4 +835,51 @@
     © 2025 Anuja Lakde · Built with ❤️ & Hosted on GitHub Pages
   </footer>
 </body>
+<script>
+  document.addEventListener('click', function (e) {
+    // Ignore clicks on the close button or slide arrows
+    if (e.target.closest('.close-btn') || e.target.closest('.slide-btn')) return;
+
+    const card = e.target.closest('.proj-card');
+    if (card && !card.classList.contains('expanded')) {
+      openCard(card);
+    }
+  });
+
+  function openCard(card) {
+    if (card.classList.contains('expanded')) return;
+    closeAllCards();
+    card.classList.add('expanded');
+    document.getElementById('modalBackdrop').classList.add('active');
+  }
+
+  function closeCard(event, button) {
+    event.stopPropagation();
+    button.closest('.proj-card').classList.remove('expanded');
+    document.getElementById('modalBackdrop').classList.remove('active');
+  }
+
+  function closeAllCards() {
+    document.querySelectorAll('.proj-card.expanded').forEach(card => {
+      card.classList.remove('expanded');
+    });
+    document.getElementById('modalBackdrop').classList.remove('active');
+  }
+
+  function changeSlide(event, button, direction) {
+    event.stopPropagation();
+    const container = button.parentElement;
+    const slides = container.querySelectorAll('img');
+    let currentIndex = Array.from(slides).findIndex(img => img.classList.contains('active'));
+
+    slides[currentIndex].classList.remove('active');
+    let nextIndex = (currentIndex + direction + slides.length) % slides.length;
+    slides[nextIndex].classList.add('active');
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeAllCards();
+  });
+</script>
+
 </html>
