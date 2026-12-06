@@ -35,7 +35,7 @@
     body {
       margin: 0;
       font-family: Calibri, sans-serif;
-      background: #f4f3f3;
+      background: #fcfefe;
       color: #000;
     }
 
@@ -126,25 +126,7 @@
     }
 
     /* SECTION BACKGROUND SHADES */
-    #about {
-      background: #eff4f7;
-    }
-
-    #skills {
-      background: #f8f3eb;
-    }
-
-    #work {
-      background: #efefef;
-    }
-
-    #experience {
-      background: #e9e9e9;
-    }
-
-    #contact {
-      background: #f9f9f9;
-    }
+   
 
     /* SKILLS */
     .skills span {
@@ -556,6 +538,133 @@
         max-width: 100%;
       }
     }
+
+    .journey-section {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 4.5rem 6%;
+      background: #f8fafc;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 2.75rem;
+    }
+
+    .journey-timeline {
+      position: relative;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-left: 2rem;
+      border-left: 3px solid #cbd5e1;
+    }
+
+    .journey-item {
+      position: relative;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Timeline dot on the vertical line */
+    .journey-item::before {
+      content: "";
+      position: absolute;
+      left: -2.55rem;
+      top: 1.55rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #2563eb;
+      border: 3px solid #f8fafc;
+    }
+
+    /* Purple dot & accent for Education milestones */
+    .journey-item.edu-item::before {
+      background: #7c3aed;
+    }
+
+    .journey-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .journey-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .journey-type {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .badge-exp {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-edu {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .journey-item h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 0.25rem;
+    }
+
+    .journey-org {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #475569;
+      margin: 0 0 0.65rem;
+    }
+
+    .journey-desc {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: #334155;
+      margin: 0;
+    }
+
+    .module-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    .module-badges span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .module-badges span.badge-distinction {
+      background: #dcfce7;
+      color: #166534;
+    }
   </style>
 </head>
 <script>
@@ -615,7 +724,7 @@
       <a href="#skills">Skills</a>
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
-      <a href="#experience">Certificates</a>
+      <a href="#Certificates">Certificates</a>
       <a href="#contact">Contact</a>
     </div>
     <a href="#contact" class="nav-btn">Contact</a>
@@ -707,7 +816,7 @@
           <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
           <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
         </div>
-        <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
+        <a href="https://github.com/BuildWithAnuja/Project.git" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
         <p>
           This end-to-end project extracts raw JSON data (171K+ Amazon reviews) using
           Python (Pandas, NLTK, Scikit-learn) for full ETL, cleaning, NLP sentiment
@@ -722,18 +831,28 @@
         <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
         <h3>Sales & Revenue Executive Dashboard</h3>
         <div class="slider-container">
-          <img src="img/SR-1.png" class="active" alt="Executive Summary" />
-          <img src="img/SR-2.png" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0001.jpg" class="active" alt="Executive Summary" />
+          <img src="img\Finance_Dashboard-DB_page-0002.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0003.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0004.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0005.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0006.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0007.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0008.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0009.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0010.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0011.jpg" alt="Regional Performance" />
+          <img src="img\Finance_Dashboard-DB_page-0012.jpg" alt="Regional Performance" />
           <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
           <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
         </div>
+        <a href="https://github.com/BuildWithAnuja/__FD_Project.git" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
         <p>
           Built an automated SQL and Power BI reporting solution analyzing multi-year
           retail sales, profit margins, and regional performance. Implemented star-schema
           data modeling and custom DAX time-intelligence measures (YoY, MoM growth) to
           replace manual Excel reporting.
         </p>
-        <a href="https://github.com" target="_blank" onclick="event.stopPropagation()">View on GitHub</a>
       </div>
 
       <!-- CARD 3 -->
@@ -757,38 +876,121 @@
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="section">
-    <h2>Experience</h2>
+  <section id="experience" class="journey-section">
+    <h2 class="section-title">Education &amp; Career Journey</h2>
 
-    <div class="exp-card">
-      <h3>MSc Data Science — University of Chester</h3>
-      <p>2024 – Present | United Kingdom</p>
-    </div>
+    <div class="journey-timeline">
+      <!-- 1. Oct 2025 – Oct 2026 -->
+      <div class="journey-item exp-item">
+        <div class="journey-meta">
+          <span class="journey-date">Oct 2025 – Oct 2026</span>
+          <span class="journey-type badge-exp">💼 Experience</span>
+        </div>
+        <h4>Operations &amp; Data Control Coordinator (Service Colleague)</h4>
+        <p class="journey-org">ASDA • Liverpool, UK</p>
+        <p class="journey-desc">
+          Monitored daily inventory controls, operational KPIs, and stock velocity in a high-volume retail environment,
+          applying root-cause problem-solving to resolve discrepancies under tight deadlines.
+        </p>
+      </div>
 
-    <div class="exp-card">
-      <h3>Power BI Developer — Namasys Analytics</h3>
-      <p>Sep 2023 – Oct 2024</p>
-    </div>
+      <!-- 2. May 2025 – Sep 2025 -->
+      <div class="journey-item exp-item">
+        <div class="journey-meta">
+          <span class="journey-date">May 2025 – Sep 2025</span>
+          <span class="journey-type badge-exp">💼 Experience</span>
+        </div>
+        <h4>E-Commerce Data &amp; Pricing Control Administrator</h4>
+        <p class="journey-org">PopSpecs • United Kingdom</p>
+        <p class="journey-desc">
+          Audited and validated high-volume product and pricing datasets prior to live publication, enforcing strict
+          data accuracy controls and eliminating catalogue anomalies across digital channels.
+        </p>
+      </div>
 
-    <div class="exp-card">
-      <h3>BI Developer — 9A Business Connect Pvt Ltd</h3>
-      <p>Jun 2022 – Sep 2023</p>
-    </div>
+      <!-- 3. Sep 2024 – Oct 2025 -->
+      <div class="journey-item edu-item">
+        <div class="journey-meta">
+          <span class="journey-date">Sep 2024 – Oct 2025</span>
+          <span class="journey-type badge-edu">🎓 Education</span>
+        </div>
+        <h4>MSc Data Science — Merit (180 Credits)</h4>
+        <p class="journey-org">University of Chester • United Kingdom</p>
+        <p class="journey-desc">
+          Graduated with Merit across 7 Level 7 modules, achieving <strong>4 Distinctions</strong> and a
+          <strong>Merit</strong> in the Research Dissertation (84% poster presentation):
+        </p>
+        <div class="module-badges">
+          <span class="badge-distinction">Statistical Programming (77% • Distinction)</span>
+          <span class="badge-distinction">Principles of Data Science (75% • Distinction)</span>
+          <span class="badge-distinction">Research Methods (75% • Distinction)</span>
+          <span class="badge-distinction">Machine Learning (73% • Distinction)</span>
+          <span>Research Dissertation (69% • Merit)</span>
+          <span>Enterprise Development (58%)</span>
+          <span>Databases – SQL &amp; NoSQL (54%)</span>
+        </div>
+      </div>
 
-    <div class="exp-card">
-      <h3>Power BI Developer — NSEIT Limited</h3>
-      <p>Jan 2022 – Jun 2022</p>
-    </div>
+      <!-- 4. Sep 2023 – Sep 2024 -->
+      <div class="journey-item exp-item">
+        <div class="journey-meta">
+          <span class="journey-date">Sep 2023 – Sep 2024</span>
+          <span class="journey-type badge-exp">💼 Experience</span>
+        </div>
+        <h4>Power Platform Developer – Power BI &amp; Data Analytics</h4>
+        <p class="journey-org">Namasys Private Limited • Remote, India</p>
+        <p class="journey-desc">
+          Delivered 70+ standardised Power BI dashboards integrating Xero, CRM, and SQL data via Python, Databricks,
+          Fabric, and Azure; enforced RLS governance and trained 200+ end-users.
+        </p>
+      </div>
 
-    <div class="exp-card">
-      <h3>Cloud Engineer — Cloudstrats</h3>
-      <p>Jun 2021 – Dec 2021</p>
+      <!-- 5. Jul 2022 – Sep 2023 -->
+      <div class="journey-item exp-item">
+        <div class="journey-meta">
+          <span class="journey-date">Jul 2022 – Sep 2023</span>
+          <span class="journey-type badge-exp">💼 Experience</span>
+        </div>
+        <h4>Business Intelligence Developer (Project Lead)</h4>
+        <p class="journey-org">Nine A Business Connect Pvt. Ltd. • Mumbai, India</p>
+        <p class="journey-desc">
+          Directed a team of 4 analysts across 8 concurrent BI engagements, building automated SQL/ETL pipelines and
+          executive dashboards for international finance, retail, and hospitality clients.
+        </p>
+      </div>
+
+      <!-- 6. Feb 2022 – Jun 2022 -->
+      <div class="journey-item exp-item">
+        <div class="journey-meta">
+          <span class="journey-date">Feb 2022 – Jun 2022</span>
+          <span class="journey-type badge-exp">💼 Experience</span>
+        </div>
+        <h4>Data Visualisation &amp; Database Management Intern</h4>
+        <p class="journey-org">NSEIT Limited • Mumbai, India</p>
+        <p class="journey-desc">
+          Automated manual HR spreadsheet processes into Power BI and SQL KPI dashboards, executing multi-source data
+          reconciliation and quality checks to eliminate reporting discrepancies.
+        </p>
+      </div>
+
+      <!-- 7. Jun 2017 – Mar 2020 -->
+      <div class="journey-item edu-item">
+        <div class="journey-meta">
+          <span class="journey-date">Jun 2017 – Mar 2020</span>
+          <span class="journey-type badge-edu">🎓 Education</span>
+        </div>
+        <h4>Bachelor of Computer Applications (BCA)</h4>
+        <p class="journey-org">SNDT Women’s University • Mumbai, India</p>
+        <p class="journey-desc">
+          Built core foundations in programming, relational databases, software engineering, and computer applications.
+        </p>
+      </div>
     </div>
   </section>
 
+
   <!-- Certificates -->
-  <section id="work" class="section">
+  <section id="Certificates" class="section">
     <h2>Certificates</h2>
     <p class="click-hint">💡 Click any project card or dashboard image to expand and explore all views.</p>
     <div class="projects">
@@ -828,18 +1030,7 @@
         </div>
       </div>
 
-      <!-- CARD 4 -->
-      <div class="proj-card" onclick="openCard(this)">
-        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
-        <h3>Power BI & SQL </h3>
-        <div class="slider-container">
-          <img src="img\nsepowerbi.jpg" class="active" alt="Python Cert 1" />
-          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
-          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
-        </div>
-      </div>
-
-      <!-- CARD 5 -->
+       <!-- CARD 4 -->
       <div class="proj-card" onclick="openCard(this)">
         <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
         <h3>Job Simulation </h3>
@@ -851,6 +1042,27 @@
         </div>
       </div>
 
+      <!-- CARD 5 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>Power BI & SQL </h3>
+        <div class="slider-container">
+          <img src="img\nsepowerbi.jpg" class="active" alt="Python Cert 1" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+        </div>
+      </div>
+
+            <!-- CARD 6 -->
+      <div class="proj-card" onclick="openCard(this)">
+        <button class="close-btn" onclick="closeCard(event, this)" aria-label="Close">✕</button>
+        <h3>MSC Data Science </h3>
+        <div class="slider-container">
+          <img src="img\MSCDataScienceCert.jpg" class="active" alt="Python Cert 1" />
+          <button class="slider-btn prev-btn" onclick="changeSlide(event, this, -1)">❮</button>
+          <button class="slider-btn next-btn" onclick="changeSlide(event, this, 1)">❯</button>
+        </div>
+      </div>
     </div>
   </section>
 
